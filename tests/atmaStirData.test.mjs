@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as atmaStirData from '../src/data/atmaStirData.js';
 import {
   FALLBACK_PACKETS,
@@ -15,6 +18,41 @@ import {
   formatCarTypeLabel,
   normalizePacketsResponse,
 } from '../src/data/atmaStirData.js';
+
+const PROJECT_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..'
+);
+
+const BINARY_EXTENSIONS = new Set([
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.gif',
+  '.ico',
+  '.woff',
+  '.woff2',
+  '.ttf',
+  '.eot',
+  '.pdf',
+]);
+
+function collectTextFiles(dirPath) {
+  const results = [];
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectTextFiles(fullPath));
+    } else if (
+      entry.isFile() &&
+      !BINARY_EXTENSIONS.has(path.extname(entry.name).toLowerCase())
+    ) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
 
 test('FALLBACK_PACKETS matches exact API structure without description or features', () => {
   assert.equal(FALLBACK_PACKETS.length, 6);
@@ -163,4 +201,69 @@ test('zero mentions of SIM or sertifikat across all exported data', () => {
   });
   assert.doesNotMatch(serialized, /\bSIM\b/i);
   assert.doesNotMatch(serialized, /sertifikat/i);
+});
+
+test('codebase-wide guard: zero mentions of SIM or sertifikat across src/ and index.html', () => {
+  const filesToScan = [
+    ...collectTextFiles(path.join(PROJECT_ROOT, 'src')),
+    path.join(PROJECT_ROOT, 'index.html'),
+  ];
+
+  assert.ok(
+    filesToScan.length >= 12,
+    `Expected to scan at least 12 source files, got ${filesToScan.length}`
+  );
+
+  for (const filePath of filesToScan) {
+    const relativePath = path.relative(PROJECT_ROOT, filePath);
+    const content = fs.readFileSync(filePath, 'utf8');
+    assert.doesNotMatch(
+      content,
+      /\bsim\b/i,
+      `Found prohibited word "SIM" in ${relativePath}`
+    );
+    assert.doesNotMatch(
+      content,
+      /sertifikat/i,
+      `Found prohibited word "sertifikat" in ${relativePath}`
+    );
+  }
+});
+
+test('PricingSection.jsx and WhatsappContact.jsx contain zero references to legacy package properties or exports', () => {
+  const targetFiles = [
+    'src/components/PricingSection.jsx',
+    'src/components/WhatsappContact.jsx',
+  ];
+
+  const legacyTokens = [
+    'pkg.description',
+    'pkg.features',
+    'pkg.sessions',
+    'pkg.popular',
+    'pkg.category',
+    'pkg.duration',
+    'pkg.badge',
+    'activePackage.description',
+    'activePackage.features',
+    'activePackage.sessions',
+    'activePackage.popular',
+    'activePackage.category',
+    'activePackage.duration',
+    'activePackage.badge',
+    'ALL_PACKAGES',
+    'PRICING_MANUAL',
+    'PRICING_MATIC',
+  ];
+
+  for (const relPath of targetFiles) {
+    const content = fs.readFileSync(path.join(PROJECT_ROOT, relPath), 'utf8');
+    for (const token of legacyTokens) {
+      assert.equal(
+        content.includes(token),
+        false,
+        `Expected ${relPath} not to contain legacy token "${token}"`
+      );
+    }
+  }
 });

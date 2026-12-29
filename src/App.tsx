@@ -5,10 +5,19 @@ import HeroSection from './components/HeroSection.jsx';
 import PricingSection from './components/PricingSection.jsx';
 import ReviewSection from './components/ReviewSection.jsx';
 import WhatsappContact from './components/WhatsappContact.jsx';
+import WhyAtmaSection from './components/WhyAtmaSection.jsx';
+import { usePackets } from './hooks/usePackets.js';
 
 export function App() {
+  const { packets, manualPackets, maticPackets, isLoading } = usePackets();
   const [selectedBranchId, setSelectedBranchId] = useState('galuh-mas');
-  const [selectedPackageId, setSelectedPackageId] = useState('manual-lancar');
+  const [selectedPackageId, setSelectedPackageId] = useState(2);
+
+  const effectivePackageId = packets.some(
+    (p) => Number(p.id) === Number(selectedPackageId)
+  )
+    ? Number(selectedPackageId)
+    : ((packets.find((p) => p.best_seller) ?? packets[0])?.id ?? 2);
 
   return (
     <div className="min-h-screen bg-[#FFFBEB] text-[#0F172A]">
@@ -27,8 +36,13 @@ export function App() {
           onSelectBranch={setSelectedBranchId}
         />
 
+        <WhyAtmaSection />
+
         <PricingSection
-          selectedPackageId={selectedPackageId}
+          manualPackets={manualPackets}
+          maticPackets={maticPackets}
+          isLoading={isLoading}
+          selectedPackageId={effectivePackageId}
           onSelectPackage={setSelectedPackageId}
         />
 
@@ -39,9 +53,10 @@ export function App() {
         />
 
         <WhatsappContact
+          packets={packets}
           selectedBranchId={selectedBranchId}
           onSelectBranch={setSelectedBranchId}
-          selectedPackageId={selectedPackageId}
+          selectedPackageId={effectivePackageId}
           onSelectPackage={setSelectedPackageId}
         />
       </main>

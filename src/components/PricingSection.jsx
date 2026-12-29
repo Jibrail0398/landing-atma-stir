@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Check,
   Clock,
   Gauge,
   MessageCircle,
@@ -8,21 +7,29 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  PRICING_MANUAL,
-  PRICING_MATIC,
   buildWhatsAppUrl,
+  formatCarTypeLabel,
+  formatRupiah,
+  formatTrainingQuota,
 } from '../data/atmaStirData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 function PricingCard({ pkg, isSelected, onSelectPackage }) {
+  const quotaLabel = formatTrainingQuota(pkg.training_quota);
+  const priceLabel = formatRupiah(pkg.price);
+  const carTypeLabel = formatCarTypeLabel(pkg.car_type);
+  const badgeLabel = pkg.best_seller
+    ? 'Paling Diminati'
+    : `Mobil ${carTypeLabel}`;
+
   const directWaUrl = buildWhatsAppUrl(
-    `Halo Atma Stir Karawang, saya tertarik daftar paket ${pkg.name} (${pkg.sessions} - ${pkg.price}). Mohon info jadwal yang tersedia.`
+    `Halo Atma Stir Karawang, saya tertarik daftar ${pkg.name} (${quotaLabel} - ${priceLabel}). Mohon info jadwal yang tersedia.`
   );
 
   return (
     <article
       className={`tactile-card relative flex h-full flex-col justify-between rounded-3xl border-2 p-6 sm:p-7 ${
-        pkg.popular
+        pkg.best_seller
           ? 'border-[#0F172A] bg-[#FDE047] shadow-[6px_6px_0_#0F172A]'
           : isSelected
             ? 'border-[#0F172A] bg-white shadow-[6px_6px_0_#FACC15]'
@@ -31,74 +38,51 @@ function PricingCard({ pkg, isSelected, onSelectPackage }) {
     >
       <div>
         {/* Top Badge Row */}
-        <div className="mb-4 flex items-center justify-between gap-2">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-              pkg.popular
+              pkg.best_seller
                 ? 'bg-[#0F172A] text-[#FACC15]'
                 : 'bg-[#FFFBEB] text-[#0F172A] ring-1 ring-[#0F172A]/15'
             }`}
           >
-            {pkg.popular && <Sparkles className="h-3.5 w-3.5" />}
-            <span>{pkg.badge}</span>
+            {pkg.best_seller && <Sparkles className="h-3.5 w-3.5" />}
+            <span>{badgeLabel}</span>
           </span>
           <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F172A]/75">
             <Clock className="h-3.5 w-3.5" />
-            <span>{pkg.sessions}</span>
+            <span>{quotaLabel}</span>
           </span>
         </div>
 
         {/* Title & Price */}
-        <h4 className="font-display text-2xl font-bold tracking-tight text-[#0F172A]">
+        <h4 className="font-display text-xl font-bold leading-snug tracking-tight text-[#0F172A] sm:text-2xl">
           {pkg.name}
         </h4>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="font-display text-3xl font-bold text-[#0F172A] sm:text-4xl">
-            {pkg.price}
+        <div className="mt-4 flex flex-wrap items-baseline gap-2 border-t border-[#0F172A]/15 pt-4">
+          <span className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+            {priceLabel}
           </span>
           <span className="text-xs font-semibold text-[#0F172A]/70">
-            / {pkg.duration}
+            / Total {pkg.training_quota} Jam
           </span>
         </div>
-
-        <p className="mt-3 text-sm leading-relaxed font-medium text-[#0F172A]/80">
-          {pkg.description}
-        </p>
-
-        {/* Feature Checklist */}
-        <ul className="mt-5 space-y-2.5 border-t border-[#0F172A]/15 pt-5">
-          {pkg.features.map((feat) => (
-            <li
-              key={feat}
-              className="flex items-start gap-2.5 text-sm font-medium text-[#0F172A]"
-            >
-              <span
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                  pkg.popular
-                    ? 'bg-[#0F172A] text-[#FACC15]'
-                    : 'bg-[#FACC15] text-[#0F172A]'
-                }`}
-              >
-                <Check className="h-3 w-3" strokeWidth={3} />
-              </span>
-              <span>{feat}</span>
-            </li>
-          ))}
-        </ul>
       </div>
 
       {/* Actions */}
-      <div className="mt-7 flex flex-col gap-2.5">
+      <div className="mt-6 flex flex-col gap-2.5">
         <button
           type="button"
-          onClick={() => onSelectPackage(pkg.id)}
+          onClick={() => onSelectPackage(Number(pkg.id))}
           className={`tactile-btn flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#0F172A] px-4 text-sm font-bold ${
             isSelected
               ? 'bg-[#16A34A] text-white shadow-[0_3px_0_#0F172A]'
               : 'bg-[#0F172A] text-[#FACC15] shadow-[0_4px_0_rgba(15,23,42,0.22)] hover:bg-[#1E293B]'
           } active:shadow-none`}
         >
-          <span>{isSelected ? 'Paket Dipilih — Lanjut ke Form' : 'Pilih Paket Ini'}</span>
+          <span>
+            {isSelected ? 'Paket Dipilih — Lanjut ke Form' : 'Pilih Paket Ini'}
+          </span>
         </button>
 
         <a
@@ -115,7 +99,56 @@ function PricingCard({ pkg, isSelected, onSelectPackage }) {
   );
 }
 
+function EmptyCategoryNotice({ categoryLabel, isLoading }) {
+  const inquiryWaUrl = buildWhatsAppUrl(
+    `Halo Atma Stir Karawang, saya ingin menanyakan ketersediaan paket kursus ${categoryLabel}.`
+  );
+
+  return (
+    <div className="rounded-3xl border-2 border-[#0F172A]/20 bg-white p-6 text-center sm:p-8">
+      <p className="text-sm font-semibold text-[#0F172A]/80 sm:text-base">
+        {isLoading
+          ? `Memuat daftar paket ${categoryLabel}...`
+          : `Daftar paket ${categoryLabel} sedang diperbarui. Hubungi admin untuk info jadwal terbaru.`}
+      </p>
+      {!isLoading && (
+        <a
+          href={inquiryWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tactile-btn mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border-2 border-[#0F172A] bg-[#16A34A] px-5 text-xs font-bold text-white shadow-[0_3px_0_#0F172A] hover:bg-[#15803D] sm:text-sm"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span>Tanya Jadwal {categoryLabel}</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+/**
+ * @typedef {Object} PacketItem
+ * @property {number} id
+ * @property {string} name
+ * @property {number} training_quota
+ * @property {number} price
+ * @property {string} car_type
+ * @property {boolean} best_seller
+ */
+
+/**
+ * @param {{
+ *   manualPackets?: PacketItem[],
+ *   maticPackets?: PacketItem[],
+ *   isLoading?: boolean,
+ *   selectedPackageId: number | string,
+ *   onSelectPackage: (id: number) => void,
+ * }} props
+ */
 export default function PricingSection({
+  manualPackets = [],
+  maticPackets = [],
+  isLoading = false,
   selectedPackageId,
   onSelectPackage,
 }) {
@@ -123,23 +156,28 @@ export default function PricingSection({
   const [headerRef, headerVisible] = useScrollReveal();
   const [manualRef, manualVisible] = useScrollReveal();
   const [maticRef, maticVisible] = useScrollReveal();
-  const [fleetRef, fleetVisible] = useScrollReveal();
 
   const handleChoosePackage = (pkgId) => {
-    onSelectPackage(pkgId);
+    onSelectPackage(Number(pkgId));
     const contactEl = document.getElementById('kontak');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
-  const showManual = filter === 'all' || filter === 'manual';
-  const showMatic = filter === 'all' || filter === 'matic';
+  const showManual =
+    filter === 'manual' ||
+    (filter === 'all' &&
+      (manualPackets.length > 0 || maticPackets.length === 0));
+  const showMatic =
+    filter === 'matic' ||
+    (filter === 'all' &&
+      (maticPackets.length > 0 || manualPackets.length === 0));
 
   return (
     <section
       id="harga"
-      className="bg-[#FFFBEB] py-20 sm:py-28"
+      className="border-t-2 border-[#0F172A]/10 bg-[#FFFBEB] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header + Category Filter */}
@@ -156,8 +194,8 @@ export default function PricingSection({
               Pilih Paket Mobil Manual atau Matic
             </h2>
             <p className="mt-3 text-base font-medium text-[#0F172A]/75 sm:text-lg">
-              Semua paket sudah termasuk BBM, mobil latihan ber-AC dengan dual pedal rem pengaman,
-              dan pendampingan instruktur privat 1-on-1.
+              Semua paket sudah termasuk BBM, mobil latihan ber-AC dengan dual
+              pedal rem pengaman, dan pendampingan instruktur privat 1-on-1.
             </p>
           </div>
 
@@ -210,7 +248,8 @@ export default function PricingSection({
                     Harga Mobil Manual
                   </h3>
                   <p className="text-sm font-medium text-[#0F172A]/70">
-                    Kuasai kopling, tanjakan, dan kontrol transmisi manual dengan tenang.
+                    Kuasai kopling, tanjakan, dan kontrol transmisi manual
+                    dengan tenang.
                   </p>
                 </div>
               </div>
@@ -219,16 +258,23 @@ export default function PricingSection({
               </span>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-3">
-              {PRICING_MANUAL.map((pkg) => (
-                <PricingCard
-                  key={pkg.id}
-                  pkg={pkg}
-                  isSelected={selectedPackageId === pkg.id}
-                  onSelectPackage={handleChoosePackage}
-                />
-              ))}
-            </div>
+            {manualPackets.length > 0 ? (
+              <div className="grid gap-6 md:grid-cols-3">
+                {manualPackets.map((pkg) => (
+                  <PricingCard
+                    key={pkg.id}
+                    pkg={pkg}
+                    isSelected={Number(selectedPackageId) === Number(pkg.id)}
+                    onSelectPackage={handleChoosePackage}
+                  />
+                ))}
+              </div>
+            ) : (
+              <EmptyCategoryNotice
+                categoryLabel="Mobil Manual"
+                isLoading={isLoading}
+              />
+            )}
           </div>
         )}
 
@@ -237,7 +283,7 @@ export default function PricingSection({
           <div
             ref={maticRef}
             data-visible={maticVisible}
-            className="reveal-item panel-swap mt-16"
+            className={`reveal-item panel-swap ${showManual ? 'mt-16' : 'mt-12'}`}
           >
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#0F172A] pb-4">
               <div className="flex items-center gap-3">
@@ -249,7 +295,8 @@ export default function PricingSection({
                     Harga Mobil Matic
                   </h3>
                   <p className="text-sm font-medium text-[#0F172A]/70">
-                    Lebih praktis untuk aktivitas harian dan kemacetan kota Karawang.
+                    Lebih praktis untuk aktivitas harian dan kemacetan kota
+                    Karawang.
                   </p>
                 </div>
               </div>
@@ -258,47 +305,25 @@ export default function PricingSection({
               </span>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-3">
-              {PRICING_MATIC.map((pkg) => (
-                <PricingCard
-                  key={pkg.id}
-                  pkg={pkg}
-                  isSelected={selectedPackageId === pkg.id}
-                  onSelectPackage={handleChoosePackage}
-                />
-              ))}
-            </div>
+            {maticPackets.length > 0 ? (
+              <div className="grid gap-6 md:grid-cols-3">
+                {maticPackets.map((pkg) => (
+                  <PricingCard
+                    key={pkg.id}
+                    pkg={pkg}
+                    isSelected={Number(selectedPackageId) === Number(pkg.id)}
+                    onSelectPackage={handleChoosePackage}
+                  />
+                ))}
+              </div>
+            ) : (
+              <EmptyCategoryNotice
+                categoryLabel="Mobil Matic"
+                isLoading={isLoading}
+              />
+            )}
           </div>
         )}
-
-        {/* Fleet Visual Callout Band (Real Photo, No Caption Under Image) */}
-        <div
-          ref={fleetRef}
-          data-visible={fleetVisible}
-          className="reveal-item mt-16 grid items-center gap-8 rounded-3xl border-2 border-[#0F172A] bg-white p-6 shadow-[8px_8px_0_#0F172A] sm:p-8 lg:grid-cols-12"
-        >
-          <div className="group overflow-hidden rounded-2xl border-2 border-[#0F172A] lg:col-span-5">
-            <img
-              src="/images/training-car.jpg"
-              alt="Armada mobil latihan Atma Stir Karawang terawat dan dilengkapi dual pedal pengaman"
-              className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-              loading="lazy"
-            />
-          </div>
-          <div className="lg:col-span-7">
-            <span className="inline-block rounded-lg bg-[#FACC15] px-3 py-1 text-xs font-bold text-[#0F172A]">
-              Standar Keselamatan Atma Stir
-            </span>
-            <h3 className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
-              Armada Bersih, Terawat, dan Dilengkapi Rem Tambahan di Sisi Instruktur
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed font-medium text-[#0F172A]/75 sm:text-base">
-              Pemula tidak perlu khawatir salah injak pedal. Setiap unit Manual maupun Matic
-              kami terpasang sistem dual-pedal agar instruktur dapat langsung mengantisipasi
-              situasi di jalan raya Karawang.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );

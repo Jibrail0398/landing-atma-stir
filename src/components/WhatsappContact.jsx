@@ -9,10 +9,13 @@ import {
   Send,
 } from 'lucide-react';
 import {
-  ALL_PACKAGES,
   BRANCHES,
+  FALLBACK_PACKETS,
   WHATSAPP_DISPLAY,
   buildWhatsAppUrl,
+  formatCarTypeLabel,
+  formatRupiah,
+  formatTrainingQuota,
 } from '../data/atmaStirData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -24,6 +27,7 @@ const SCHEDULE_OPTIONS = [
 ];
 
 export default function WhatsappContact({
+  packets = FALLBACK_PACKETS,
   selectedBranchId,
   onSelectBranch,
   selectedPackageId,
@@ -35,10 +39,32 @@ export default function WhatsappContact({
 
   const [sectionRef, sectionVisible] = useScrollReveal();
 
+  const safePackets =
+    Array.isArray(packets) && packets.length > 0 ? packets : FALLBACK_PACKETS;
+
   const activeBranch =
     BRANCHES.find((b) => b.id === selectedBranchId) || BRANCHES[0];
+
   const activePackage =
-    ALL_PACKAGES.find((p) => p.id === selectedPackageId) || ALL_PACKAGES[1];
+    safePackets.find((p) => Number(p.id) === Number(selectedPackageId)) ||
+    safePackets.find((p) => p.best_seller) ||
+    safePackets[0];
+
+  const manualOptions = useMemo(
+    () =>
+      safePackets
+        .filter((p) => p.car_type === 'manual')
+        .sort((a, b) => a.price - b.price),
+    [safePackets]
+  );
+
+  const maticOptions = useMemo(
+    () =>
+      safePackets
+        .filter((p) => p.car_type === 'matic')
+        .sort((a, b) => a.price - b.price),
+    [safePackets]
+  );
 
   const generatedMessage = useMemo(() => {
     const greeting = studentName.trim()
@@ -49,7 +75,7 @@ export default function WhatsappContact({
       greeting,
       '',
       `• Cabang Pilihan: ${activeBranch.name}`,
-      `• Paket Pilihan: ${activePackage.name} (${activePackage.category} - ${activePackage.sessions} / ${activePackage.price})`,
+      `• Paket Pilihan: ${activePackage.name} (${formatCarTypeLabel(activePackage.car_type)} - ${formatTrainingQuota(activePackage.training_quota)} / ${formatRupiah(activePackage.price)})`,
       `• Preferensi Jadwal: ${schedule}`,
       '',
       'Mohon informasi ketersediaan slot jadwal terdekat ya. Terima kasih!',
@@ -242,27 +268,27 @@ export default function WhatsappContact({
                   <select
                     id="package-select"
                     value={activePackage.id}
-                    onChange={(e) => onSelectPackage(e.target.value)}
+                    onChange={(e) => onSelectPackage(Number(e.target.value))}
                     className="mt-1.5 min-h-[48px] w-full rounded-2xl border-2 border-[#0F172A]/20 bg-[#FFFBEB]/60 px-4 text-sm font-semibold text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
                   >
-                    <optgroup label="Mobil Manual">
-                      {ALL_PACKAGES.filter((p) => p.category === 'Manual').map(
-                        (pkg) => (
+                    {manualOptions.length > 0 && (
+                      <optgroup label="Mobil Manual">
+                        {manualOptions.map((pkg) => (
                           <option key={pkg.id} value={pkg.id}>
-                            {pkg.name} — {pkg.sessions} ({pkg.price})
+                            {pkg.name} — {formatTrainingQuota(pkg.training_quota)} ({formatRupiah(pkg.price)})
                           </option>
-                        )
-                      )}
-                    </optgroup>
-                    <optgroup label="Mobil Matic">
-                      {ALL_PACKAGES.filter((p) => p.category === 'Matic').map(
-                        (pkg) => (
+                        ))}
+                      </optgroup>
+                    )}
+                    {maticOptions.length > 0 && (
+                      <optgroup label="Mobil Matic">
+                        {maticOptions.map((pkg) => (
                           <option key={pkg.id} value={pkg.id}>
-                            {pkg.name} — {pkg.sessions} ({pkg.price})
+                            {pkg.name} — {formatTrainingQuota(pkg.training_quota)} ({formatRupiah(pkg.price)})
                           </option>
-                        )
-                      )}
-                    </optgroup>
+                        ))}
+                      </optgroup>
+                    )}
                   </select>
                 </div>
 
