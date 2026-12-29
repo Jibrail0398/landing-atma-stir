@@ -8,6 +8,7 @@ export const buildWhatsAppUrl = (message) => {
 
 export const NAV_LINKS = [
   { id: 'hero', label: 'Beranda', href: '#hero' },
+  { id: 'keunggulan', label: 'Keunggulan', href: '#keunggulan' },
   { id: 'harga', label: 'Harga', href: '#harga' },
   { id: 'review', label: 'Review Cabang', href: '#review' },
   { id: 'kontak', label: 'Kontak', href: '#kontak' },
@@ -28,115 +29,200 @@ export const HERO_HIGHLIGHTS = [
   },
 ];
 
-export const PRICING_MANUAL = [
+export const FALLBACK_PACKETS = [
   {
-    id: 'manual-pemula',
-    category: 'Manual',
-    name: 'Manual Pemula',
-    sessions: '6x Pertemuan',
-    duration: '60 Menit / Sesi',
-    price: 'Rp 550.000',
-    badge: 'Cocok untuk Melancarkan',
-    popular: false,
-    description: 'Ideal bagi yang sudah pernah pegang stir dan ingin lebih mantap di jalan raya Karawang.',
-    features: [
-      'Privat 1 siswa 1 instruktur',
-      'Penguasaan kopling & setengah kopling',
-      'Latihan tanjakan & parkir mundur',
-      'Unit mobil Manual ber-AC & dual pedal',
-    ],
+    id: 4,
+    name: 'Paket Dasar 5 Jam Matic',
+    training_quota: 5,
+    price: 550000,
+    car_type: 'matic',
+    best_seller: false,
   },
   {
-    id: 'manual-lancar',
-    category: 'Manual',
-    name: 'Manual Lancar',
-    sessions: '10x Pertemuan',
-    duration: '60 Menit / Sesi',
-    price: 'Rp 850.000',
-    badge: 'Paling Diminati',
-    popular: true,
-    description: 'Program favorit dari nol sampai berani menyetir mandiri di jalan protokol dan area parkir ramai.',
-    features: [
-      'Belajar dari nol (tanpa pengalaman)',
-      'Simulasi macet, tanjakan & putar balik',
-      'Teknik parkir paralel & seri presisi',
-      'Jadwal fleksibel pagi hingga sore',
-    ],
+    id: 5,
+    name: 'Paket Reguler 10 Jam Matic',
+    training_quota: 10,
+    price: 850000,
+    car_type: 'matic',
+    best_seller: true,
   },
   {
-    id: 'manual-mahir',
-    category: 'Manual',
-    name: 'Manual Mahir + SIM',
-    sessions: '14x Pertemuan',
-    duration: '60 Menit / Sesi',
-    price: 'Rp 1.250.000',
-    badge: 'Paket Lengkap',
-    popular: false,
-    description: 'Pendampingan menyeluruh sampai benar-benar mahir menghadapi berbagai medan dan rute padat.',
-    features: [
-      'Semua materi Paket Manual Lancar',
-      'Latihan rute luar kota & jalan sempit',
-      'Pendampingan konsultasi pengurusan SIM A',
-      'Prioritas pilih jadwal & instruktur',
-    ],
+    id: 6,
+    name: 'Paket Mahir 12 Jam Matic',
+    training_quota: 12,
+    price: 1050000,
+    car_type: 'matic',
+    best_seller: false,
+  },
+  {
+    id: 1,
+    name: 'Paket Dasar 5 Jam Manual',
+    training_quota: 5,
+    price: 450000,
+    car_type: 'manual',
+    best_seller: false,
+  },
+  {
+    id: 2,
+    name: 'Paket Reguler 10 Jam Manual',
+    training_quota: 10,
+    price: 750000,
+    car_type: 'manual',
+    best_seller: true,
+  },
+  {
+    id: 3,
+    name: 'Paket Mahir 12 Jam Manual',
+    training_quota: 12,
+    price: 900000,
+    car_type: 'manual',
+    best_seller: false,
   },
 ];
 
-export const PRICING_MATIC = [
+export const WHY_ATMA_FEATURES = [
   {
-    id: 'matic-pemula',
-    category: 'Matic',
-    name: 'Matic Pemula',
-    sessions: '6x Pertemuan',
-    duration: '60 Menit / Sesi',
-    price: 'Rp 650.000',
-    badge: 'Cepat Adaptasi',
-    popular: false,
-    description: 'Fokus pada kontrol gas-rem halus, feeling bodi mobil, dan percaya diri di jalanan kota.',
-    features: [
-      'Privat 1 siswa 1 instruktur',
-      'Pengenalan tuas P-R-N-D-L secara tepat',
-      'Feeling jarak aman & belokan sempit',
-      'Unit mobil Matic modern ber-AC & dual pedal',
-    ],
+    id: 'modern-fleet',
+    icon: 'car',
+    title: 'Unit Mobil Modern & AC Dingin',
+    description:
+      'Semua sesi menggunakan armada terawat, bersih, dan ber-AC sejuk agar Anda fokus berlatih dengan nyaman sepanjang rute.',
   },
   {
-    id: 'matic-lancar',
-    category: 'Matic',
-    name: 'Matic Lancar',
-    sessions: '10x Pertemuan',
-    duration: '60 Menit / Sesi',
-    price: 'Rp 980.000',
-    badge: 'Favorit Pemula',
-    popular: true,
-    description: 'Pilihan terpopuler untuk pemula total agar cepat lancar menyetir mobil Matic ke kantor atau kampus.',
-    features: [
-      'Belajar dari nol sampai mandiri',
-      'Latihan jalan padat, perempatan & bundaran',
-      'Parkir mal, parkir paralel & mundur spion',
-      'Jadwal fleksibel menyesuaikan aktivitas',
-    ],
+    id: 'zero-to-confident',
+    icon: 'compass',
+    title: 'Belajar dari Nol Sampai Mahir Mandiri',
+    description:
+      'Kurikulum bertahap dari pengenalan dasar kabin hingga berani mengemudi sendiri di jalan raya dengan percaya diri penuh.',
   },
   {
-    id: 'matic-mahir',
-    category: 'Matic',
-    name: 'Matic Mahir + SIM',
-    sessions: '14x Pertemuan',
-    duration: '60 Menit / Sesi',
-    price: 'Rp 1.450.000',
-    badge: 'Paling Komplit',
-    popular: false,
-    description: 'Latihan intensif rute padat, tanjakan curam, hingga kesiapan berkendara harian jarak jauh.',
-    features: [
-      'Semua materi Paket Matic Lancar',
-      'Teknik defensive driving & antisipasi blindspot',
-      'Pendampingan konsultasi pengurusan SIM A',
-      'Prioritas pilih jadwal & unit terbaru',
-    ],
+    id: 'real-traffic-parking',
+    icon: 'route',
+    title: 'Latihan Parkir, Jalan Padat & Putar Balik',
+    description:
+      'Terjun langsung menguasai teknik parkir presisi, menghadapi kemacetan, tanjakan, dan manuver putar balik di medan nyata.',
+  },
+  {
+    id: 'flexible-schedule',
+    icon: 'calendar',
+    title: 'Jadwal Latihan Fleksibel',
+    description:
+      'Atur waktu belajar sesuai rutinitas kuliah, kerja, atau aktivitas harian Anda dari pagi hingga sore setiap hari.',
+  },
+  {
+    id: 'safety-sop',
+    icon: 'shield',
+    title: 'SOP Keamanan Berkendara Terjamin',
+    description:
+      'Setiap sesi mengikuti standar keselamatan berkendara dan pengecekan kendaraan rutin sebelum mobil melaju ke jalan raya.',
+  },
+  {
+    id: 'dual-pedal',
+    icon: 'pedals',
+    title: 'Sistem Pengaman Dua Pedal',
+    description:
+      'Dilengkapi rem dan kontrol pengaman ganda di sisi instruktur sehingga kondisi darurat dapat langsung diantisipasi dengan tenang.',
+  },
+  {
+    id: 'experienced-instructor',
+    icon: 'instructor',
+    title: 'Instruktur Sabar & Berpengalaman',
+    description:
+      'Pendampingan privat 1-on-1 oleh pelatih ramah yang siap membimbing tanpa tekanan hingga feeling berkendara Anda matang.',
   },
 ];
 
-export const ALL_PACKAGES = [...PRICING_MANUAL, ...PRICING_MATIC];
+/**
+ * Format a numeric Rupiah amount using deterministic dot thousand separators.
+ * @param {number} amount
+ * @returns {string}
+ */
+export const formatRupiah = (amount) => {
+  const numeric = Number(amount);
+  const safeAmount = Number.isFinite(numeric) ? Math.max(0, Math.round(numeric)) : 0;
+  return `Rp ${safeAmount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+};
+
+/**
+ * Format training quota hours into an Indonesian label.
+ * @param {number} hours
+ * @returns {string}
+ */
+export const formatTrainingQuota = (hours) => {
+  const numeric = Number(hours);
+  const safeHours = Number.isFinite(numeric) && numeric > 0 ? Math.round(numeric) : 0;
+  return `${safeHours} Jam Latihan`;
+};
+
+/**
+ * Format API car_type ('manual' | 'matic') into a display label.
+ * @param {string} carType
+ * @returns {string}
+ */
+export const formatCarTypeLabel = (carType) => {
+  const normalized = typeof carType === 'string' ? carType.trim().toLowerCase() : '';
+  if (normalized === 'manual') return 'Manual';
+  if (normalized === 'matic') return 'Matic';
+  return '';
+};
+
+/**
+ * Validate and normalize `{ data: [...] }` from GET /api/packets.
+ * Returns null if the payload is malformed or yields no valid packets.
+ * @param {unknown} payload
+ * @returns {Array<{id: number, name: string, training_quota: number, price: number, car_type: 'manual' | 'matic', best_seller: boolean}> | null}
+ */
+export const normalizePacketsResponse = (payload) => {
+  if (!payload || typeof payload !== 'object' || !Array.isArray(payload.data) || payload.data.length === 0) {
+    return null;
+  }
+
+  const normalized = [];
+
+  for (const item of payload.data) {
+    if (!item || typeof item !== 'object') continue;
+
+    const rawId = item.id;
+    const id =
+      typeof rawId === 'number'
+        ? rawId
+        : typeof rawId === 'string' && rawId.trim() !== ''
+          ? Number(rawId)
+          : NaN;
+
+    const name = typeof item.name === 'string' ? item.name.trim() : '';
+    const trainingQuota =
+      item.training_quota !== '' && item.training_quota != null
+        ? Number(item.training_quota)
+        : NaN;
+    const price = item.price !== '' && item.price != null ? Number(item.price) : NaN;
+    const carType =
+      typeof item.car_type === 'string' ? item.car_type.trim().toLowerCase() : '';
+
+    if (
+      !Number.isFinite(id) ||
+      !name ||
+      !Number.isFinite(trainingQuota) ||
+      trainingQuota <= 0 ||
+      !Number.isFinite(price) ||
+      price < 0 ||
+      (carType !== 'manual' && carType !== 'matic')
+    ) {
+      continue;
+    }
+
+    normalized.push({
+      id,
+      name,
+      training_quota: trainingQuota,
+      price,
+      car_type: carType,
+      best_seller: Boolean(item.best_seller),
+    });
+  }
+
+  return normalized.length > 0 ? normalized : null;
+};
 
 export const BRANCHES = [
   {
