@@ -57,14 +57,14 @@ export default function FloatingNavbar() {
             </a>
 
             {/* Desktop Links */}
-            <div className="hidden items-center gap-1 md:flex">
+            <div className="hidden items-center gap-1 lg:flex">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
                   <a
                     key={link.id}
                     href={link.href}
-                    className={`tactile-btn inline-flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] ${
+                    className={`tactile-btn inline-flex min-h-[44px] items-center whitespace-nowrap rounded-xl px-3.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] ${
                       isActive
                         ? 'bg-[#0F172A] text-[#FACC15]'
                         : 'text-[#0F172A]/80 hover:bg-[#FACC15]/35 hover:text-[#0F172A]'
@@ -94,7 +94,7 @@ export default function FloatingNavbar() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav-drawer"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="tactile-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#0F172A]/20 bg-white/80 text-[#0F172A] hover:border-[#0F172A] hover:bg-[#FACC15] md:hidden"
+                className="tactile-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#0F172A]/20 bg-white/80 text-[#0F172A] hover:border-[#0F172A] hover:bg-[#FACC15] lg:hidden"
               >
                 {mobileOpen ? (
                   <X className="h-5 w-5" strokeWidth={2.5} />
@@ -108,7 +108,7 @@ export default function FloatingNavbar() {
           {/* Mobile Drawer */}
           <div
             id="mobile-nav-drawer"
-            className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out md:hidden ${
+            className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out lg:hidden ${
               mobileOpen
                 ? 'grid-rows-[1fr] opacity-100'
                 : 'pointer-events-none grid-rows-[0fr] opacity-0'

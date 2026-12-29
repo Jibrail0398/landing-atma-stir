@@ -154,8 +154,6 @@ export default function PricingSection({
 }) {
   const [filter, setFilter] = useState('all'); // 'all' | 'manual' | 'matic'
   const [headerRef, headerVisible] = useScrollReveal();
-  const [manualRef, manualVisible] = useScrollReveal();
-  const [maticRef, maticVisible] = useScrollReveal();
 
   const handleChoosePackage = (pkgId) => {
     onSelectPackage(Number(pkgId));
@@ -233,11 +231,7 @@ export default function PricingSection({
 
         {/* Category 1: Harga Mobil Manual */}
         {showManual && (
-          <div
-            ref={manualRef}
-            data-visible={manualVisible}
-            className="reveal-item panel-swap mt-12"
-          >
+          <div className="panel-swap mt-12">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#0F172A] pb-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#0F172A] bg-[#FACC15] text-[#0F172A]">
@@ -280,11 +274,7 @@ export default function PricingSection({
 
         {/* Category 2: Harga Mobil Matic */}
         {showMatic && (
-          <div
-            ref={maticRef}
-            data-visible={maticVisible}
-            className={`reveal-item panel-swap ${showManual ? 'mt-16' : 'mt-12'}`}
-          >
+          <div className={`panel-swap ${showManual ? 'mt-16' : 'mt-12'}`}>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#0F172A] pb-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#0F172A] bg-[#0F172A] text-[#FACC15]">

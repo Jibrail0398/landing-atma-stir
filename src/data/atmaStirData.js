@@ -166,6 +166,17 @@ export const formatCarTypeLabel = (carType) => {
   return '';
 };
 
+const toFiniteNumber = (val) => {
+  if (typeof val === 'number') {
+    return Number.isFinite(val) ? val : NaN;
+  }
+  if (typeof val === 'string' && val.trim() !== '') {
+    const parsed = Number(val);
+    return Number.isFinite(parsed) ? parsed : NaN;
+  }
+  return NaN;
+};
+
 /**
  * Validate and normalize `{ data: [...] }` from GET /api/packets.
  * Returns null if the payload is malformed or yields no valid packets.
@@ -182,22 +193,17 @@ export const normalizePacketsResponse = (payload) => {
   for (const item of payload.data) {
     if (!item || typeof item !== 'object') continue;
 
-    const rawId = item.id;
-    const id =
-      typeof rawId === 'number'
-        ? rawId
-        : typeof rawId === 'string' && rawId.trim() !== ''
-          ? Number(rawId)
-          : NaN;
-
+    const id = toFiniteNumber(item.id);
     const name = typeof item.name === 'string' ? item.name.trim() : '';
-    const trainingQuota =
-      item.training_quota !== '' && item.training_quota != null
-        ? Number(item.training_quota)
-        : NaN;
-    const price = item.price !== '' && item.price != null ? Number(item.price) : NaN;
+    const trainingQuota = toFiniteNumber(item.training_quota);
+    const price = toFiniteNumber(item.price);
     const carType =
       typeof item.car_type === 'string' ? item.car_type.trim().toLowerCase() : '';
+    const bestSeller =
+      item.best_seller === true ||
+      item.best_seller === 1 ||
+      item.best_seller === '1' ||
+      item.best_seller === 'true';
 
     if (
       !Number.isFinite(id) ||
@@ -217,7 +223,7 @@ export const normalizePacketsResponse = (payload) => {
       training_quota: trainingQuota,
       price,
       car_type: carType,
-      best_seller: Boolean(item.best_seller),
+      best_seller: bestSeller,
     });
   }
 

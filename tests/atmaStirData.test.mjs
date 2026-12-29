@@ -130,6 +130,35 @@ test('normalizePacketsResponse validates valid API data, coerces numeric strings
         features: ['ignored'],
       },
       {
+        id: 1,
+        name: 'Paket Dasar 5 Jam Manual',
+        training_quota: 5,
+        price: 450000,
+        car_type: 'manual',
+        best_seller: 'false',
+      },
+      {
+        id: 2,
+        name: 'Boolean Price Rejected',
+        training_quota: 5,
+        price: false,
+        car_type: 'manual',
+      },
+      {
+        id: 3,
+        name: 'Boolean Quota Rejected',
+        training_quota: true,
+        price: 500000,
+        car_type: 'manual',
+      },
+      {
+        id: '   ',
+        name: 'Whitespace Id Rejected',
+        training_quota: '   ',
+        price: '   ',
+        car_type: 'manual',
+      },
+      {
         id: null,
         name: 'Invalid Item',
         training_quota: 5,
@@ -155,10 +184,30 @@ test('normalizePacketsResponse validates valid API data, coerces numeric strings
       car_type: 'matic',
       best_seller: true,
     },
+    {
+      id: 1,
+      name: 'Paket Dasar 5 Jam Manual',
+      training_quota: 5,
+      price: 450000,
+      car_type: 'manual',
+      best_seller: false,
+    },
   ]);
 
   assert.equal(normalizePacketsResponse({ data: [] }), null);
   assert.equal(normalizePacketsResponse({ data: [{ id: null, name: 'Bad' }] }), null);
+  assert.equal(
+    normalizePacketsResponse({
+      data: [{ id: 1, name: 'Bool Price', training_quota: 5, price: false, car_type: 'manual' }],
+    }),
+    null
+  );
+  assert.equal(
+    normalizePacketsResponse({
+      data: [{ id: 1, name: 'Bool Quota', training_quota: true, price: 450000, car_type: 'manual' }],
+    }),
+    null
+  );
   assert.equal(normalizePacketsResponse(null), null);
   assert.equal(normalizePacketsResponse(undefined), null);
   assert.equal(normalizePacketsResponse({}), null);
