@@ -5,6 +5,7 @@ import {
   WHATSAPP_DISPLAY,
   buildWhatsAppUrl,
 } from '../data/atmaStirData';
+import AtmaLogo from './AtmaLogo';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -19,26 +20,15 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-5">
             <a href="#hero" className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FACC15] text-[#0F172A]">
-                <SteeringWheel className="h-5 w-5" strokeWidth={2.4} />
-              </span>
-              <span className="font-display text-xl font-bold text-white">
-                Atma Stir Karawang
-              </span>
+
+              <AtmaLogo/>
+
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
               Kursus stir mobil Manual &amp; Matic privat 1-on-1 di Karawang dengan
               instruktur sabar dan armada dual-pedal pengaman.
             </p>
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tactile-btn mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#16A34A] px-4 text-sm font-bold text-white hover:bg-[#15803D]"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>{WHATSAPP_DISPLAY}</span>
-            </a>
+            
           </div>
 
           {/* Navigation Column */}

@@ -5,6 +5,7 @@ import {
   buildWhatsAppUrl,
 } from '../data/atmaStirData';
 import { useActiveSection, useScrollProgress } from '../hooks/useScrollReveal';
+import AtmaLogo from './AtmaLogo.jsx';
 
 const SECTION_IDS = NAV_LINKS.map((item) => item.id);
 
@@ -43,9 +44,7 @@ export default function FloatingNavbar() {
               onClick={() => setMobileOpen(false)}
               className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-xl pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0F172A] bg-[#FACC15] text-[#0F172A] transition-transform duration-200 group-hover:rotate-12 group-active:scale-95">
-                <SteeringWheel className="h-5 w-5" strokeWidth={2.4} />
-              </span>
+              <AtmaLogo/>
               <span className="flex flex-col leading-none">
                 <span className="font-display text-lg font-bold tracking-tight text-[#0F172A]">
                   Atma Stir
