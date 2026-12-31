@@ -23,7 +23,7 @@ const SCHEDULE_OPTIONS = [
   'Pagi (07.00 – 11.00)',
   'Siang (11.00 – 14.00)',
   'Sore (14.00 – 17.00)',
-  'Fleksibel / Akhir Pekan',
+  'Malam (17-00.19.00)',
 ];
 
 export default function WhatsappContact({
